@@ -105,8 +105,8 @@ describe('Site behavior', () => {
     for (const path of pages) {
       expect((await page.goto(`${url}${path}`, { waitUntil: 'load' }))?.status(), path).toBe(200);
       expect(await page.title(), path).not.toBe('');
-      expect(await page.$eval('meta[name="theme-color"]', meta => meta.getAttribute('content')), path)
-        .toBe('#ffc800');
+      expect(await page.$$eval('meta[name="theme-color"]', metas => metas.map(meta => [meta.getAttribute('media'), meta.getAttribute('content')])), path)
+        .toEqual([['(prefers-color-scheme: light)', '#f6f5f3'], ['(prefers-color-scheme: dark)', '#0d0f11']]);
       expect(await page.$$('main'), path).toHaveLength(1);
       expect(await page.$eval('main', main => main.textContent?.trim()), path).toBeTruthy();
       const links = await page.$$eval('a[href]', links => links.map(link => (link as HTMLAnchorElement).href));
