@@ -27,6 +27,7 @@ const { title, description, className, canonicalUrl, ogType } = Astro.props;
   <head>
     <title>{title || defaults.title}</title>
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="theme-color" content="#ffc800">
     <meta property="og:title" content={`${title || defaults.title}`} />
     {ogType && <meta property="og:type" content={ogType} />}
     {ogType === 'article' && <meta property="og:description" content={description || defaults.description} />}
